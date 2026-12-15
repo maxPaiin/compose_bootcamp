@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,11 +38,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.mstong_compose_bootcamp.R
+import com.example.mstong_compose_bootcamp.model.QuestionItem
 import com.example.mstong_compose_bootcamp.model.QuestionType
 import com.example.mstong_compose_bootcamp.ui.components.HMClockIn
+import com.example.mstong_compose_bootcamp.ui.components.HMQuestionItemRow
 import com.example.mstong_compose_bootcamp.ui.components.HMSearchBox
 import com.example.mstong_compose_bootcamp.ui.theme.AppColors
 import kotlinx.coroutines.delay
@@ -57,6 +62,27 @@ fun Homepages() {
         ))
         // ->头部导航栏
         HMHomeCategorySection()
+
+        //測試用....
+        val mockItems = listOf(
+                QuestionItem("1", "ArkUI的容器组件有哪些？说说它们的使用场景", 3, 14, 16211, 1),
+        QuestionItem("2", "ArkTS中this的常用场景及使用注意事项", 1, 7, 6726, 0),
+        QuestionItem("3", "鸿蒙应用的生命周期管理如何实现", 5, 22, 8342, 1),
+        )
+
+        LazyColumn(modifier = Modifier
+            .fillMaxSize()
+            .background(AppColors.GrayBg)) {
+            items(mockItems) { item ->
+                HMQuestionItemRow(item)
+                HorizontalDivider(
+                    color = AppColors.GrayBorder,
+                    thickness = 0.5.dp,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+            }
+        }
+
         Row(
             modifier = Modifier
                 .fillMaxSize()
@@ -265,4 +291,10 @@ fun HMHomeCategorySection() {
             }
         }
     }
+}
+
+@Composable
+@Preview
+fun Preview(){
+    Homepages()
 }

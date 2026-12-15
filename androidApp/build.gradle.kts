@@ -15,6 +15,7 @@ kotlin {
 dependencies {
     implementation(project(":shared"))
     implementation(libs.androidx.foundation)
+    implementation(libs.androidx.foundation.layout)
     implementation(libs.androidx.material3)
 
     implementation(libs.compose.material3)
@@ -22,6 +23,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
 
     implementation(libs.compose.uiToolingPreview)
+    implementation(libs.play.services.maps3d)
     debugImplementation(libs.compose.uiTooling)
     // Navigation
     implementation(libs.navigation.compose)
