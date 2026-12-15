@@ -56,6 +56,7 @@ fun MainScreen() {
                     NavigationBarItem(
                         icon = {
                             Icon(
+                                //判斷目前畫面的導航位置是否屬於這個 Tab，並決定要顯示「選中圖示」還是「未選中圖示」
                                 if (currentDestination?.hierarchy?.any { it.route == tab.route } == true)
                                     tab.selectedIcon else tab.unselectedIcon,
                                 contentDescription = tab.name
