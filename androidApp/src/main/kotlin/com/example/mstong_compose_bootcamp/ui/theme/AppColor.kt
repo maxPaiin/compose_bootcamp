@@ -15,4 +15,5 @@ object AppColors {
     val GrayBg = Color(0xFFF3F4F5)          // 灰色背景
     val GrayBorder = Color(0xFFE8E7EE)       // 灰色边框
     val HomeGray = Color(0xFFEDECF2)         // 首页灰色
+    val Red = Color.Red
 }
