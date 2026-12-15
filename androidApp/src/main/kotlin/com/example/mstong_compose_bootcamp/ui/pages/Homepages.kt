@@ -18,6 +18,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.mstong_compose_bootcamp.R
+import com.example.mstong_compose_bootcamp.ui.components.HMClockIn
 import com.example.mstong_compose_bootcamp.ui.components.HMSearchBox
 
 @Composable
@@ -42,6 +43,8 @@ fun Homepages() {
             Spacer(modifier = Modifier.width(16.dp))
             //檢索框
             HMSearchBox(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.width(16.dp))
+            HMClockIn()
         }
     }
 }
