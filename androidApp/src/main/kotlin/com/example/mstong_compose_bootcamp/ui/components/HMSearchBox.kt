@@ -1,5 +1,6 @@
 package com.example.mstong_compose_bootcamp.ui.components
 
+import android.R.attr.onClick
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -22,7 +23,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-// 使用本專案的 R（包名.R），而不是系統的 android.R
 import com.example.mstong_compose_bootcamp.R
 import com.example.mstong_compose_bootcamp.ui.theme.AppColors
 
@@ -37,34 +37,22 @@ import com.example.mstong_compose_bootcamp.ui.theme.AppColors
  */
 @Composable
 fun HMSearchBox(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
     placeholder: String = "搜索題目",
     placeholderColor: Color = AppColors.Gray02,
     backgroundColor: Color = AppColors.GrayBg,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
 ) {
     Row(
-        // 修飾符的順序有意義：從外到內依次生效
         modifier = modifier
-            // 1. 固定高度
             .height(32.dp)
-            // 2. 先裁剪成圓角，後面的背景和點擊水波紋都會被限制在圓角內
             .clip(RoundedCornerShape(16.dp))
-            // 3. 填充背景色
             .background(backgroundColor)
-            // 4. 點擊事件：直接傳入函數引用，不再用 { onClick() }->過時寫法
-            // 包一層 lambda；
-            //    role 告訴無障礙服務（TalkBack）這是一個按鈕，onClickLabel 是朗讀的操作描述
-            .clickable(
-                onClickLabel = placeholder,
-                role = Role.Button,
-                onClick = onClick,
-            )
-            // 5. 內邊距放在 clickable 之後，這樣整個圓角區域都能響應點擊
+            .clickable { onClick() }
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
+        horizontalArrangement = Arrangement.Center
+    )  {
         // 搜索圖標
         Image(
             painter = painterResource(R.drawable.ic_common_search),
